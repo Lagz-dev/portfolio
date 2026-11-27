@@ -1,0 +1,15 @@
+.vscode/
+.idea/
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+credentials.json
+secrets.json
+*.log
+.DS_Store
+Thumbs.db
