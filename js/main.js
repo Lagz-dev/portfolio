@@ -1,6 +1,9 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 const siteHeader = document.querySelector(".site-header");
+const progressBar = document.querySelector("#reading-progress-bar");
+const yearElement = document.querySelector("#current-year");
+const hero = document.querySelector(".hero");
 
 document.documentElement.classList.add("js-enabled");
 
@@ -23,9 +26,7 @@ if (menuToggle && navLinks) {
   });
 
   navLinks.addEventListener("click", (event) => {
-    if (event.target instanceof Element && event.target.closest("a")) {
-      closeMenu({ restoreFocus: true });
-    }
+    if (event.target instanceof Element && event.target.closest("a")) closeMenu();
   });
 
   document.addEventListener("keydown", (event) => {
@@ -49,73 +50,205 @@ if (menuToggle && navLinks) {
   });
 }
 
-if (siteHeader) {
-  const updateHeader = () => {
-    siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
-  };
-
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
+if (yearElement) {
+  yearElement.textContent = String(new Date().getFullYear());
 }
 
-requestAnimationFrame(() => {
-  document.documentElement.classList.add("hero-is-ready");
-});
+function updateScrollState() {
+  const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0;
+
+  if (progressBar) progressBar.style.transform = `scaleX(${Math.min(progress, 100) / 100})`;
+  if (siteHeader) siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+}
+
+let scrollUpdateScheduled = false;
+function scheduleScrollUpdate() {
+  if (scrollUpdateScheduled) return;
+  scrollUpdateScheduled = true;
+
+  requestAnimationFrame(() => {
+    updateScrollState();
+    scrollUpdateScheduled = false;
+  });
+}
+
+updateScrollState();
+window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+window.addEventListener("resize", scheduleScrollUpdate, { passive: true });
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-if (!reducedMotion.matches && "IntersectionObserver" in window) {
-  const revealSelectors = [
-    "#sobre .section-intro",
-    "#sobre .about-copy",
-    "#posso-fazer .section-heading",
-    ".service-list > .service-item",
-    "#tecnologias .section-heading",
-    ".tech-list > li",
-    "#projetos .section-heading",
-    ".project-list > .project-item",
-    ".projects-footnote",
-    "#jornada .section-intro",
-    "#jornada .journey-content",
-    ".journey-steps > .journey-step",
-    ".conversation-copy",
-    ".conversation-button",
-    "#contato .contact-inner > .eyebrow",
-    "#contato .contact-inner > h2",
-    "#contato .contact-inner > p",
-    ".contact-links > li",
-  ];
-  const revealTargets = document.querySelectorAll(revealSelectors.join(", "));
-  const staggeredTargets = document.querySelectorAll([
-    ".service-list > .service-item",
-    ".tech-list > li",
-    ".project-list > .project-item",
-    ".journey-steps > .journey-step",
-    ".contact-links > li",
-  ].join(", "));
-  const revealObserver = new IntersectionObserver((entries, observer) => {
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const pointerEffectsEnabled = finePointer && !reducedMotion.matches;
+
+if (hero && pointerEffectsEnabled) {
+  const heroVisual = hero.querySelector(".hero-visual");
+  let pointerFrame = 0;
+
+  hero.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || reducedMotion.matches) return;
+    cancelAnimationFrame(pointerFrame);
+
+    pointerFrame = requestAnimationFrame(() => {
+      const bounds = hero.getBoundingClientRect();
+      const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+      const y = ((event.clientY - bounds.top) / bounds.height) * 100;
+      hero.style.setProperty("--pointer-x", `${x}%`);
+      hero.style.setProperty("--pointer-y", `${y}%`);
+      hero.classList.add("has-pointer");
+
+      if (heroVisual) {
+        const visualBounds = heroVisual.getBoundingClientRect();
+        const visualX = Math.max(
+          -1,
+          Math.min(1, ((event.clientX - visualBounds.left) / visualBounds.width - 0.5) * 2)
+        );
+        const visualY = Math.max(
+          -1,
+          Math.min(1, ((event.clientY - visualBounds.top) / visualBounds.height - 0.5) * 2)
+        );
+
+        heroVisual.style.setProperty("--portrait-x", `${visualX * 7}px`);
+        heroVisual.style.setProperty("--portrait-y", `${visualY * -7}px`);
+        heroVisual.style.setProperty("--orbit-x", `${visualX * -5}px`);
+        heroVisual.style.setProperty("--orbit-y", `${visualY * 5}px`);
+      }
+    });
+  }, { passive: true });
+
+  hero.addEventListener("pointerleave", () => {
+    hero.classList.remove("has-pointer");
+    if (heroVisual) {
+      heroVisual.style.setProperty("--portrait-x", "0px");
+      heroVisual.style.setProperty("--portrait-y", "0px");
+      heroVisual.style.setProperty("--orbit-x", "0px");
+      heroVisual.style.setProperty("--orbit-y", "0px");
+    }
+  }, { passive: true });
+}
+
+const cursorOrb = document.querySelector(".cursor-orb");
+
+if (cursorOrb && pointerEffectsEnabled) {
+  let cursorFrame = 0;
+
+  document.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || reducedMotion.matches) return;
+    cancelAnimationFrame(cursorFrame);
+
+    cursorFrame = requestAnimationFrame(() => {
+      cursorOrb.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
+      const target = event.target instanceof Element ? event.target.closest("a, button, summary") : null;
+      document.body.classList.toggle("cursor-on-interactive", Boolean(target));
+    });
+  }, { passive: true });
+
+  document.addEventListener("pointerout", (event) => {
+    if (event.relatedTarget === null) document.body.classList.remove("cursor-on-interactive");
+  });
+
+  window.addEventListener("blur", () => {
+    document.body.classList.remove("cursor-on-interactive");
+  });
+}
+
+if (pointerEffectsEnabled) {
+  document.querySelectorAll("[data-magnetic]").forEach((target) => {
+    const resetMagnet = () => {
+      target.style.setProperty("--magnet-x", "0px");
+      target.style.setProperty("--magnet-y", "0px");
+    };
+
+    target.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse" || reducedMotion.matches) return;
+      const bounds = target.getBoundingClientRect();
+      const x = (event.clientX - (bounds.left + bounds.width / 2)) * 0.14;
+      const y = (event.clientY - (bounds.top + bounds.height / 2)) * 0.14;
+
+      target.style.setProperty("--magnet-x", `${Math.max(-8, Math.min(8, x))}px`);
+      target.style.setProperty("--magnet-y", `${Math.max(-7, Math.min(7, y))}px`);
+    }, { passive: true });
+
+    target.addEventListener("pointerleave", resetMagnet, { passive: true });
+    target.addEventListener("blur", resetMagnet);
+  });
+
+  document.querySelectorAll("[data-tilt]").forEach((target) => {
+    const resetTilt = () => {
+      target.style.setProperty("--tilt-x", "0deg");
+      target.style.setProperty("--tilt-y", "0deg");
+      target.style.setProperty("--shine-x", "50%");
+      target.style.setProperty("--shine-y", "50%");
+      target.style.setProperty("--depth-x", "0px");
+      target.style.setProperty("--depth-y", "0px");
+      target.style.setProperty("--copy-x", "0px");
+      target.style.setProperty("--copy-y", "0px");
+      target.style.setProperty("--graphic-x", "0px");
+      target.style.setProperty("--graphic-y", "0px");
+    };
+
+    target.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse" || reducedMotion.matches) return;
+      const bounds = target.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      const normalizedX = (x - 0.5) * 2;
+      const normalizedY = (y - 0.5) * 2;
+
+      target.style.setProperty("--tilt-x", `${normalizedX * 3.5}deg`);
+      target.style.setProperty("--tilt-y", `${normalizedY * -3}deg`);
+      target.style.setProperty("--shine-x", `${x * 100}%`);
+      target.style.setProperty("--shine-y", `${y * 100}%`);
+      target.style.setProperty("--depth-x", `${normalizedX * -5}px`);
+      target.style.setProperty("--depth-y", `${normalizedY * -4}px`);
+      target.style.setProperty("--copy-x", `${normalizedX * -2}px`);
+      target.style.setProperty("--copy-y", `${normalizedY * -2}px`);
+      target.style.setProperty("--graphic-x", `${normalizedX * 5}px`);
+      target.style.setProperty("--graphic-y", `${normalizedY * 4}px`);
+    }, { passive: true });
+
+    target.addEventListener("pointerleave", resetTilt, { passive: true });
+  });
+}
+
+const navSections = Array.from(document.querySelectorAll(".nav-links a[href^='#']"))
+  .map((link) => ({ link, section: document.querySelector(link.hash) }))
+  .filter(({ section }) => section);
+
+if ("IntersectionObserver" in window && navSections.length > 0) {
+  const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
 
-      entry.target.classList.add("is-revealed");
+      navSections.forEach(({ link, section }) => {
+        if (section === entry.target) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    });
+  }, {
+    rootMargin: "-34% 0px -58% 0px",
+    threshold: 0,
+  });
+
+  navSections.forEach(({ section }) => sectionObserver.observe(section));
+}
+
+if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  const revealTargets = document.querySelectorAll("[data-reveal]");
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
       observer.unobserve(entry.target);
     });
   }, {
-    rootMargin: "0px 0px -36px 0px",
-    threshold: 0.12,
+    rootMargin: "0px 0px -32px 0px",
+    threshold: 0.1,
   });
 
-  staggeredTargets.forEach((target, index) => {
-    target.style.setProperty("--reveal-delay", `${Math.min(index * 45, 180)}ms`);
-  });
-
-  document.documentElement.classList.add("reveal-ready");
-  revealTargets.forEach((target) => {
-    target.classList.add("reveal-pending");
-    revealObserver.observe(target);
-  });
-}
-
-const yearElement = document.querySelector("#current-year");
-if (yearElement) {
-  yearElement.textContent = String(new Date().getFullYear());
+  revealTargets.forEach((target) => revealObserver.observe(target));
+  document.documentElement.classList.add("motion-ready");
 }

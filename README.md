@@ -10,9 +10,9 @@ O site conduz quem visita por essa história: quem sou, o que tenho explorado, o
 
 ## Como foi desenvolvido
 
-O site foi feito com HTML5, CSS3 e JavaScript puro, sem frameworks ou bibliotecas externas de animação. O HTML organiza o conteúdo em seções e páginas; o CSS cuida da identidade visual e da adaptação a diferentes telas; e o JavaScript controla interações como o menu mobile e o ano do rodapé.
+O site é estático e usa HTML5, CSS3 e JavaScript nativo, sem framework ou dependências de runtime. A estrutura é publicada diretamente pelo GitHub Pages; a navegação, o progresso de leitura, os estados ativos e as interações são aprimorados no navegador.
 
-As animações de entrada e de revelação ao rolar usam CSS e `IntersectionObserver`. Há também navegação suave, estados de foco para teclado e suporte a `prefers-reduced-motion`, para reduzir movimento quando essa preferência está ativa.
+As revelações durante a rolagem usam `IntersectionObserver`; a página combina uma entrada tipográfica sequencial, faixa editorial em movimento, cursor auxiliar, botões magnéticos e movimento sutil nos grafismos dos projetos. Esses efeitos dependem de ponteiro fino, não substituem o cursor do sistema e respeitam `prefers-reduced-motion`. O menu mobile e os detalhes dos serviços também funcionam por teclado, e o conteúdo permanece legível sem JavaScript.
 
 O código é versionado com Git e publicado pelo GitHub Pages a partir da branch `main`, na pasta raiz do repositório.
 
@@ -25,6 +25,7 @@ O código é versionado com Git e publicado pelo GitHub Pages a partir da branch
 │   ├── icons/
 │   │   └── mark.svg
 │   └── images/
+│       ├── noven-labs-capture.png
 │       └── profile-photo.png
 ├── css/
 │   └── styles.css
@@ -38,13 +39,12 @@ O código é versionado com Git e publicado pelo GitHub Pages a partir da branch
 
 ## Projetos apresentados
 
-- **Noven Labs** — projeto próprio para explorar sites, sistemas e soluções digitais voltadas a negócios.
-- **BIA** — projeto pessoal de experimentação com inteligência artificial, voz, visão, Python e web.
-- **Este portfólio** — projeto feito para apresentar meu percurso e praticar desenvolvimento web, responsividade, acessibilidade e decisões de interface.
+- **[Noven Labs](https://noven-labs.vercel.app/)** — projeto próprio para explorar desenvolvimento web, sistemas e soluções digitais voltadas a negócios.
+- **[Este portfólio](https://github.com/Lagz-dev/portfolio)** — projeto pessoal para apresentar minha trajetória e praticar desenvolvimento web, responsividade, acessibilidade e decisões de interface.
 
 ## Design e UI/UX
 
-A proposta visual é clara e editorial, com bastante espaço, tipografia legível e roxo sóbrio como cor de destaque. Cada seção foi organizada para facilitar a leitura e dar contexto aos projetos. No desktop e no mobile, a navegação, os conteúdos e os contatos permanecem acessíveis; animações e microinterações são sutis e não substituem informações.
+A identidade combina grafite, cobre e marfim em seções de ritmos diferentes. Tipografia expressiva, composições gráficas próprias e microinterações dão contexto aos projetos. A apresentação do Noven Labs usa uma captura real do site; não são apresentados resultados simulados. A interface adapta a navegação a telas menores e mantém foco visível, conteúdo semântico e suporte a movimento reduzido.
 
 ## Evolução
 

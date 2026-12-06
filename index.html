@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="Portfólio pessoal de Luiz Guilherme, estudante e desenvolvedor em formação. Projetos próprios em desenvolvimento web, IA aplicada e soluções digitais."
+      content="Luiz Guilherme — estudante do Ensino Médio e profissional de tecnologia em formação. Desenvolvimento web, portfólios e soluções digitais."
     >
-    <meta name="theme-color" content="#f6f5f2">
+    <meta name="theme-color" content="#202020">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Luiz Guilherme — Portfólio">
-    <meta property="og:title" content="Luiz Guilherme — Desenvolvedor em formação">
-    <meta property="og:description" content="Projetos próprios, aprendizado na prática e ideias em tecnologia.">
+    <meta property="og:title" content="Luiz Guilherme — Tecnologia com intenção">
+    <meta property="og:description" content="Desenvolvimento web, portfólios e soluções digitais em construção.">
     <meta property="og:url" content="https://lagz-dev.github.io/portfolio/">
     <meta property="og:image" content="https://lagz-dev.github.io/portfolio/assets/images/profile-photo.png">
     <meta property="og:image:type" content="image/png">
@@ -20,19 +20,20 @@
     <meta property="og:image:height" content="900">
     <meta property="og:image:alt" content="Retrato de Luiz Guilherme.">
     <link rel="canonical" href="https://lagz-dev.github.io/portfolio/">
-    <title>Luiz Guilherme | Estudante e desenvolvedor em formação</title>
     <link rel="icon" href="assets/icons/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/main.js" defer></script>
+    <title>Luiz Guilherme</title>
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
 
     <header class="site-header">
       <nav class="nav-shell container" aria-label="Navegação principal">
         <a class="brand" href="#inicio" aria-label="Luiz Guilherme — início">
-          <span class="brand-mark" aria-hidden="true">L<span>.</span></span>
-          <span class="brand-name">luiz<span>guilherme</span></span>
+          <span class="brand-mark" aria-hidden="true">L<span>G</span><i>.</i></span>
+          <span class="brand-name">LUIZ GUILHERME</span>
         </a>
 
         <button
@@ -47,12 +48,10 @@
         </button>
 
         <ul class="nav-links" id="nav-links">
-          <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#posso-fazer">Como posso ajudar</a></li>
-          <li><a href="#tecnologias">Tecnologias</a></li>
+          <li><a href="#atuacao">O que faço</a></li>
           <li><a href="#projetos">Projetos</a></li>
-          <li><a href="#jornada">Jornada</a></li>
-          <li><a class="nav-contact" href="#contato">Contato <span aria-hidden="true">↗</span></a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a class="nav-contact" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
     </header>
@@ -61,349 +60,309 @@
       <section class="hero" id="inicio" aria-labelledby="hero-title">
         <div class="hero-grid container">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="status-dot"></span> ESTUDANTE / DESENVOLVEDOR EM FORMAÇÃO</p>
-            <h1 id="hero-title">Luiz<br><span>Guilherme</span></h1>
-            <p class="hero-role">Desenvolvedor em formação.</p>
-            <p class="hero-description">
-              Sou estudante do ensino médio e estou construindo experiência com projetos
-              próprios. Aprendo na prática, explorando código, IA e soluções digitais para
-              transformar ideias em projetos.
+            <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> ESTUDANTE DO ENSINO MÉDIO <span class="eyebrow-divider">/</span> TECNOLOGIA EM FORMAÇÃO</p>
+            <h1 id="hero-title">
+              <span class="hero-title-line"><span>Ideias com</span></span>
+              <span class="hero-title-line"><em>intenção.</em></span>
+            </h1>
+            <p class="hero-lede">
+              Desenvolvimento web, portfólios e ferramentas digitais — com curiosidade
+              por soluções práticas de tecnologia e IA.
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#projetos">
-                Explorar projetos <span aria-hidden="true">↘</span>
+              <a class="button button-copper" href="#projetos" data-magnetic>
+                Explorar projetos
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg>
               </a>
-              <a class="button button-quiet" href="https://github.com/Lagz-dev" target="_blank" rel="noreferrer">
-                GitHub <span aria-hidden="true">↗</span>
-              </a>
+              <a class="text-link" href="#atuacao">Como posso ajudar <span aria-hidden="true">↓</span></a>
             </div>
-            <p class="availability">
+            <div class="hero-signature">
               <span class="availability-dot" aria-hidden="true"></span>
-              Aberto a projetos e novas ideias
-            </p>
-            <p class="hero-note"><span aria-hidden="true">↳</span> Experiência prática, projeto por projeto.</p>
+              <span>Aberto a projetos e novas ideias</span>
+              <span class="signature-line" aria-hidden="true"></span>
+              <span class="hero-location">APRENDER · CONSTRUIR · EVOLUIR</span>
+            </div>
           </div>
 
           <figure class="hero-visual">
-            <img
-              class="profile-photo"
-              src="assets/images/profile-photo.png"
-              alt="Retrato de Luiz Guilherme."
-              width="768"
-              height="900"
-              fetchpriority="high"
-            >
-            <figcaption class="hero-photo-caption">
-              <span>PROJETOS PESSOAIS</span>
-              <span>EM EVOLUÇÃO</span>
-            </figcaption>
+            <div class="portrait-frame">
+              <span class="portrait-index">LG / 01—04</span>
+              <img
+                class="profile-photo"
+                src="assets/images/profile-photo.png"
+                alt="Retrato de Luiz Guilherme."
+                width="768"
+                height="900"
+                fetchpriority="high"
+              >
+              <span class="portrait-caption">PROJETOS PRÓPRIOS<br>EM EVOLUÇÃO</span>
+            </div>
+            <svg class="hero-orbit" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+              <circle cx="210" cy="210" r="155"/>
+              <ellipse cx="210" cy="210" rx="188" ry="92" transform="rotate(-34 210 210)"/>
+              <circle class="orbit-point" cx="354" cy="113" r="5"/>
+            </svg>
+            <span class="hero-serial" aria-hidden="true">PESSOAL<br>01 / 04</span>
           </figure>
         </div>
+
         <div class="hero-bottom container">
-          <span>PORTFÓLIO PESSOAL</span>
-          <a href="#sobre">Role para conhecer <span aria-hidden="true">↓</span></a>
-          <span>EM EVOLUÇÃO CONTÍNUA</span>
+          <span>PORTFÓLIO PESSOAL / 2026</span>
+          <a href="#atuacao">ROLE PARA EXPLORAR <span aria-hidden="true">↓</span></a>
+          <span>IDEIAS EM EVOLUÇÃO</span>
         </div>
       </section>
 
-      <section class="content-section about-section" id="sobre" aria-labelledby="about-title">
-        <div class="container section-grid">
-          <div class="section-intro">
-            <p class="eyebrow">01 / QUEM SOU</p>
-            <h2 id="about-title">Tecnologia para<br><span>fazer acontecer.</span></h2>
-          </div>
-          <div class="about-copy">
-            <p class="lead">
-              Sou Luiz Guilherme, estudante do ensino médio e desenvolvedor em formação.
-            </p>
-            <p>
-              Meu aprendizado não fica só na teoria: estudo programação e outras ferramentas
-              e aplico o que descubro em projetos próprios. Já explorei desenvolvimento de
-              sites e sistemas, automação, IA aplicada e soluções digitais.
-            </p>
-            <p>
-              Assim, venho acumulando experiência prática, testando possibilidades e
-              melhorando a cada versão. Quero seguir evoluindo e construir meu caminho na
-              área de tecnologia.
-            </p>
-            <div class="interest-list" aria-label="Áreas de interesse">
-              <span>Desenvolvimento web</span>
-              <span>IA aplicada</span>
-              <span>Automação</span>
-              <span>Soluções digitais</span>
-              <span>UI/UX</span>
-              <span>Tecnologia para negócios</span>
-              <span>Ferramentas digitais</span>
+      <section class="discipline-marquee" aria-label="Áreas que exploro">
+        <p class="sr-only">
+          Desenvolvimento web, interfaces, presença digital, ferramentas e aplicações práticas de IA.
+        </p>
+        <div class="discipline-marquee__viewport">
+          <div class="discipline-marquee__track" aria-hidden="true">
+            <div class="discipline-marquee__group">
+              <span>DESENVOLVIMENTO WEB</span><i></i>
+              <span>INTERFACES</span><i></i>
+              <span>PRESENÇA DIGITAL</span><i></i>
+              <span>FERRAMENTAS</span><i></i>
+              <span>IA PRÁTICA</span><i></i>
+            </div>
+            <div class="discipline-marquee__group">
+              <span>DESENVOLVIMENTO WEB</span><i></i>
+              <span>INTERFACES</span><i></i>
+              <span>PRESENÇA DIGITAL</span><i></i>
+              <span>FERRAMENTAS</span><i></i>
+              <span>IA PRÁTICA</span><i></i>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="content-section services-section" id="posso-fazer" aria-labelledby="services-title">
+      <section class="services-section section-light" id="atuacao" aria-labelledby="services-title">
         <div class="container">
-          <div class="section-heading">
+          <div class="section-heading services-heading" data-reveal>
             <div>
-              <p class="eyebrow">02 / O QUE POSSO FAZER</p>
-              <h2 id="services-title">Ideias que podemos <span>explorar juntos.</span></h2>
+              <p class="eyebrow eyebrow-dark"><span class="eyebrow-rule" aria-hidden="true"></span> 01 / POSSIBILIDADES</p>
+              <h2 id="services-title">Tecnologia que<br><em>faz sentido.</em></h2>
             </div>
-            <p class="section-aside">Ainda estou em formação e construo experiência com projetos próprios. Gosto de levar o que aprendo para ideias que possam resolver problemas reais.</p>
-          </div>
-          <ul class="service-list">
-            <li class="service-item">
-              <span class="service-index">01</span>
-              <h3>Desenvolvimento</h3>
-              <p>Sites, páginas e sistemas pensados a partir do que precisam resolver.</p>
-            </li>
-            <li class="service-item">
-              <span class="service-index">02</span>
-              <h3>IA aplicada</h3>
-              <p>Explorar ferramentas e integrar IA em projetos de forma útil e responsável.</p>
-            </li>
-            <li class="service-item">
-              <span class="service-index">03</span>
-              <h3>Automação</h3>
-              <p>Experimentar formas de simplificar tarefas e fluxos digitais.</p>
-            </li>
-            <li class="service-item">
-              <span class="service-index">04</span>
-              <h3>Soluções digitais</h3>
-              <p>Criar ferramentas e experiências para aproximar ideias de problemas reais.</p>
-            </li>
-            <li class="service-item">
-              <span class="service-index">05</span>
-              <h3>Tecnologia para negócios</h3>
-              <p>Explorar como a tecnologia pode apoiar processos e presença digital de pequenos negócios.</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="content-section tech-section" id="tecnologias" aria-labelledby="tech-title">
-        <div class="container">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">03 / FERRAMENTAS</p>
-              <h2 id="tech-title">O que estou <span>colocando em prática.</span></h2>
-            </div>
-            <p class="section-aside">Uma base em construção, aplicada aos estudos e projetos pessoais.</p>
-          </div>
-          <ul class="tech-list">
-            <li><span class="tech-index">01</span><span class="tech-name">HTML</span><span class="tech-type">WEB</span></li>
-            <li><span class="tech-index">02</span><span class="tech-name">CSS</span><span class="tech-type">WEB</span></li>
-            <li><span class="tech-index">03</span><span class="tech-name">JavaScript</span><span class="tech-type">WEB</span></li>
-            <li><span class="tech-index">04</span><span class="tech-name">Python</span><span class="tech-type">LINGUAGEM</span></li>
-            <li><span class="tech-index">05</span><span class="tech-name">SQL</span><span class="tech-type">DADOS</span></li>
-            <li><span class="tech-index">06</span><span class="tech-name">Git &amp; GitHub</span><span class="tech-type">FERRAMENTAS</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="content-section projects-section" id="projetos" aria-labelledby="projects-title">
-        <div class="container">
-          <div class="section-heading projects-heading">
-            <div>
-              <p class="eyebrow">04 / PROJETOS SELECIONADOS</p>
-              <h2 id="projects-title">Feitos para <span>aprender fazendo.</span></h2>
-            </div>
-            <p class="section-aside">Ideias em diferentes estágios, com espaço para seguir evoluindo.</p>
-          </div>
-
-          <div class="project-list">
-            <article class="project-item project-featured">
-              <figure class="project-art project-art-noven" aria-label="Composição gráfica conceitual para a Noven Labs, com referências a web, sistemas e negócios.">
-                <div class="art-topline" aria-hidden="true"><span>N / LABS</span><span>PROJETO PRÓPRIO</span></div>
-                <div class="noven-composition" aria-hidden="true">
-                  <span class="noven-orbit noven-orbit-one"></span>
-                  <span class="noven-orbit noven-orbit-two"></span>
-                  <span class="noven-monogram">N</span>
-                  <span class="noven-caption">IDEIAS EM MOVIMENTO</span>
-                  <span class="noven-chip noven-chip-one">WEB</span>
-                  <span class="noven-chip noven-chip-two">SISTEMAS</span>
-                  <span class="noven-chip noven-chip-three">NEGÓCIOS</span>
-                </div>
-                <figcaption>Composição original — visual conceitual, não é captura de produto.</figcaption>
-              </figure>
-              <div class="project-content">
-                <div class="project-meta"><span>PROJETO PRÓPRIO / EM DESTAQUE</span></div>
-                <h3>Noven Labs</h3>
-                <p>
-                  Um projeto próprio para explorar sites, sistemas e soluções digitais
-                  voltadas a negócios — aprendendo a transformar necessidades em ideias
-                  que podem ganhar forma com tecnologia.
-                </p>
-                <ul class="tag-list" aria-label="Áreas exploradas na Noven Labs">
-                  <li>Desenvolvimento web</li>
-                  <li>Sistemas</li>
-                  <li>Soluções digitais</li>
-                  <li>Tecnologia para negócios</li>
-                </ul>
-                <a class="project-cta" href="#contato">Conversar sobre uma ideia <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-
-            <article class="project-item">
-              <figure class="project-art project-art-bia" aria-label="Composição gráfica conceitual inspirada em voz, visão e inteligência artificial.">
-                <div class="art-topline" aria-hidden="true"><span>EXPERIMENTO / 02</span><span>IA + INTERAÇÃO</span></div>
-                <div class="bia-composition" aria-hidden="true">
-                  <span class="bia-ring bia-ring-one"></span>
-                  <span class="bia-ring bia-ring-two"></span>
-                  <span class="bia-wordmark">BIA<span>.</span></span>
-                  <span class="bia-signal bia-signal-one"></span>
-                  <span class="bia-signal bia-signal-two"></span>
-                  <span class="bia-chip bia-chip-voice">VOZ</span>
-                  <span class="bia-chip bia-chip-vision">VISÃO</span>
-                  <span class="bia-chip bia-chip-ai">IA</span>
-                  <span class="bia-stack">PYTHON <i>/</i> WEB</span>
-                </div>
-                <figcaption>Composição original — visual conceitual, não é captura de produto.</figcaption>
-              </figure>
-              <div class="project-content">
-                <div class="project-meta"><span>PROJETO PESSOAL / EXPERIMENTAÇÃO</span></div>
-                <h3>BIA</h3>
-                <p>
-                  Um projeto pessoal de exploração em IA que aproxima voz, visão e
-                  experiências web, com Python como parte dos estudos e experimentos.
-                </p>
-                <ul class="tag-list" aria-label="Temas explorados na BIA">
-                  <li>Voz</li>
-                  <li>Visão</li>
-                  <li>IA</li>
-                  <li>Python</li>
-                  <li>Web</li>
-                </ul>
-                <a class="project-cta" href="#contato">Conversar sobre IA e ideias <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-
-            <article class="project-item">
-              <figure class="project-art project-art-portfolio" aria-label="Composição gráfica original que apresenta a tipografia e as cores deste portfólio.">
-                <div class="art-topline" aria-hidden="true"><span>ESTUDO VISUAL / 03</span><span>HTML · CSS · JS</span></div>
-                <div class="portfolio-composition" aria-hidden="true">
-                  <div class="portfolio-mini-nav"><span>LG.</span><span>PORTFÓLIO PESSOAL</span></div>
-                  <div class="portfolio-mini-copy">
-                    <span>ESTUDANTE / DESENVOLVEDOR EM FORMAÇÃO</span>
-                    <strong>Luiz<br><em>Guilherme</em></strong>
-                    <span>Aprendendo na prática, projeto por projeto.</span>
-                  </div>
-                  <div class="portfolio-swatches"><i></i><i></i><i></i><i></i></div>
-                </div>
-                <figcaption>Composição original — inspirada na identidade deste site.</figcaption>
-              </figure>
-              <div class="project-content">
-                <div class="project-meta"><span>PROJETO PESSOAL / EM EVOLUÇÃO</span></div>
-                <h3>Este portfólio</h3>
-                <p>
-                  Construído do zero para apresentar minha trajetória e praticar
-                  desenvolvimento web, responsividade, acessibilidade e decisões de
-                  interface usando HTML, CSS e JavaScript puro.
-                </p>
-                <ul class="tag-list" aria-label="Tecnologias deste portfólio">
-                  <li>HTML</li>
-                  <li>CSS</li>
-                  <li>JavaScript</li>
-                  <li>Design responsivo</li>
-                </ul>
-                <a class="project-cta" href="https://github.com/Lagz-dev" target="_blank" rel="noreferrer">Explorar meu GitHub <span aria-hidden="true">↗</span></a>
-              </div>
-            </article>
-          </div>
-          <p class="projects-footnote">As composições são ilustrações originais; não representam capturas de telas ou produtos finalizados.</p>
-        </div>
-      </section>
-
-      <section class="content-section journey-section" id="jornada" aria-labelledby="journey-title">
-        <div class="container section-grid">
-          <div class="section-intro">
-            <p class="eyebrow">05 / JORNADA</p>
-            <h2 id="journey-title">Evoluir é parte<br><span>do processo.</span></h2>
-          </div>
-          <div class="journey-content">
-            <p class="lead">Aprender construindo. Revisar. Fazer melhor na próxima.</p>
-            <p>
-              Minha trajetória em tecnologia está sendo formada por estudos e projetos
-              próprios. Cada tentativa é uma oportunidade de aprender uma ferramenta,
-              entender um problema e transformar conhecimento em algo que funciona.
-              Quero continuar evoluindo e construindo experiência prática na área.
+            <p class="section-intro">
+              Posso ajudar a organizar uma ideia, construir uma presença digital ou
+              explorar uma solução prática. O primeiro passo é entender o que precisa
+              funcionar melhor.
             </p>
-            <div class="journey-steps">
-              <div class="journey-step"><span class="step-marker">01</span><div><h3>Aprender os fundamentos</h3><p>Explorar linguagens, ferramentas e conceitos no meu ritmo.</p></div></div>
-              <div class="journey-step"><span class="step-marker">02</span><div><h3>Aplicar em projetos</h3><p>Levar o que estudo para experimentos e soluções digitais próprias.</p></div></div>
-              <div class="journey-step"><span class="step-marker">03</span><div><h3>Iterar e compartilhar</h3><p>Refinar o que construo e registrar minha evolução por aqui.</p></div></div>
+          </div>
+
+          <div class="services-layout">
+            <p class="services-aside" data-reveal>
+              COMO POSSO<br>CONTRIBUIR
+              <span>WEB / DIGITAL / IDEIAS</span>
+            </p>
+            <div class="service-list">
+              <details class="service-item" name="services" data-reveal>
+                <summary>
+                  <span class="service-index">01</span>
+                  <span class="service-name">Sites e páginas web</span>
+                  <span class="service-short">Uma presença digital clara para uma ideia ou negócio.</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
+                </summary>
+                <p>Estruturar páginas que apresentem o que você faz, organizem as informações e facilitem o próximo passo de quem visita.</p>
+              </details>
+              <details class="service-item" name="services" data-reveal>
+                <summary>
+                  <span class="service-index">02</span>
+                  <span class="service-name">Portfólios e interfaces</span>
+                  <span class="service-short">Dar forma ao trabalho, à identidade e ao conteúdo.</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
+                </summary>
+                <p>Organizar projetos e criar interfaces para que a navegação seja simples e a personalidade de cada trabalho apareça.</p>
+              </details>
+              <details class="service-item" name="services" data-reveal>
+                <summary>
+                  <span class="service-index">03</span>
+                  <span class="service-name">Presença digital</span>
+                  <span class="service-short">Apoio para pequenos negócios se apresentarem melhor.</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
+                </summary>
+                <p>Explorar formas de organizar informações, ferramentas e canais digitais com mais clareza e consistência.</p>
+              </details>
+              <details class="service-item" name="services" data-reveal>
+                <summary>
+                  <span class="service-index">04</span>
+                  <span class="service-name">Ferramentas e IA aplicada</span>
+                  <span class="service-short">Tecnologia a serviço de tarefas e necessidades reais.</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
+                </summary>
+                <p>Investigar ferramentas digitais e aplicações práticas de IA sem perder de vista o problema que se quer resolver.</p>
+              </details>
             </div>
+          </div>
+
+          <div class="tech-ribbon" aria-label="Tecnologias e ferramentas em estudo" data-reveal>
+            <span class="ribbon-label">EM PRÁTICA</span>
+            <span>HTML</span><i></i><span>CSS</span><i></i><span>JAVASCRIPT</span><i></i>
+            <span>PYTHON</span><i></i><span>SQL</span><i></i><span>GIT &amp; GITHUB</span>
           </div>
         </div>
       </section>
 
-      <section class="conversation-section" aria-labelledby="conversation-title">
+      <section class="projects-section section-dark" id="projetos" aria-labelledby="projects-title">
         <div class="container">
-          <div class="conversation-panel">
-            <div class="conversation-copy">
-              <p class="eyebrow">UM PRÓXIMO PASSO</p>
-              <h2 id="conversation-title">Tem uma ideia?<br><span>Vamos explorar juntos.</span></h2>
-              <p>Se existe algo que você gostaria de melhorar com tecnologia, podemos conversar e entender por onde começar.</p>
-              <p class="conversation-signoff">Venha fazer seu negócio comigo ;)</p>
+          <div class="section-heading projects-heading" data-reveal>
+            <div>
+              <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> 02 / SELEÇÃO DE TRABALHOS</p>
+              <h2 id="projects-title">Construir para<br><em>aprender fazendo.</em></h2>
             </div>
-            <a class="button button-primary conversation-button" href="https://wa.me/5585999492843" target="_blank" rel="noreferrer">
-              Vamos conversar <span aria-hidden="true">↗</span>
+            <p class="section-intro">
+              Projetos próprios que registram o que tenho criado e aprendido,
+              em diferentes estágios de desenvolvimento.
+            </p>
+          </div>
+
+          <article class="project-feature project-noven" data-reveal>
+            <a class="project-art-link" href="https://noven-labs.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Conhecer o site do Noven Labs, abre em nova aba">
+              <div class="noven-art" data-tilt>
+                <div class="art-chrome">
+                  <span>N / CAPTURA REAL</span>
+                  <span>noven-labs.vercel.app</span>
+                  <span class="chrome-mark">↗</span>
+                </div>
+                <div class="noven-shot">
+                  <img
+                    class="noven-screenshot"
+                    src="assets/images/noven-labs-capture.png"
+                    alt="Captura real da página inicial do Noven Labs, com a navegação no topo e o assistente de chat aberto à direita."
+                    width="1366"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+                <div class="art-foot"><span>CAPTURA REAL DO SITE</span><span>N / 01</span></div>
+              </div>
+              <span class="project-hover-cue">ABRIR PROJETO <span aria-hidden="true">↗</span></span>
             </a>
-            <span class="conversation-mark" aria-hidden="true">↗</span>
+
+            <div class="project-info">
+              <p class="project-kicker"><span>01</span> PROJETO PRÓPRIO / EM EVOLUÇÃO</p>
+              <h3>Noven Labs</h3>
+              <p class="project-description">
+                Uma iniciativa própria para explorar desenvolvimento web, sistemas
+                e soluções digitais voltadas a negócios.
+              </p>
+              <div class="project-role">
+                <span>MINHA PARTICIPAÇÃO</span>
+                <p>Projeto pessoal: aprender construindo ideias e experiências digitais.</p>
+              </div>
+              <a class="project-link" href="https://noven-labs.vercel.app/" target="_blank" rel="noopener noreferrer" data-magnetic>
+                Visitar Noven Labs
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg>
+              </a>
+              <span class="project-number" aria-hidden="true">01</span>
+            </div>
+          </article>
+
+          <article class="project-feature project-portfolio" data-reveal>
+            <a class="project-art-link portfolio-art-link" href="https://github.com/Lagz-dev/portfolio" target="_blank" rel="noopener noreferrer" aria-label="Ver o repositório deste portfólio, abre em nova aba">
+              <div class="portfolio-art" data-tilt aria-hidden="true">
+                <div class="portfolio-art-head"><span>LG / PORTFÓLIO</span><span>HTML · CSS · JS</span></div>
+                <div class="portfolio-art-body">
+                  <span class="portfolio-art-overline">ESTUDANTE / TECNOLOGIA EM FORMAÇÃO</span>
+                  <strong>Luiz<br><em>Guilherme.</em></strong>
+                  <span class="portfolio-art-note">Uma ideia por versão.</span>
+                </div>
+                <div class="portfolio-art-footer"><span>DESIGN RESPONSIVO</span><span class="palette-mark"><i></i><i></i><i></i><i></i></span></div>
+              </div>
+              <span class="project-hover-cue">ABRIR REPOSITÓRIO <span aria-hidden="true">↗</span></span>
+            </a>
+            <div class="project-info">
+              <p class="project-kicker"><span>02</span> PROJETO PESSOAL / EM EVOLUÇÃO</p>
+              <h3>Este portfólio</h3>
+              <p class="project-description">
+                Feito para apresentar minha trajetória e praticar desenvolvimento
+                web, responsividade, acessibilidade e decisões de interface.
+              </p>
+              <div class="project-role">
+                <span>MINHA PARTICIPAÇÃO</span>
+                <p>Concepção e implementação com HTML, CSS e JavaScript puro. Com suporte de Inteligência Artificial.</p>
+              </div>
+              <a class="project-link" href="https://github.com/Lagz-dev/portfolio" target="_blank" rel="noopener noreferrer" data-magnetic>
+                Ver repositório
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg>
+              </a>
+              <span class="project-number" aria-hidden="true">02</span>
+            </div>
+          </article>
+          <p class="projects-footnote" data-reveal>CAPTURA REAL DO NOVEN LABS · SEM RESULTADOS SIMULADOS</p>
+        </div>
+      </section>
+
+      <section class="about-section section-light" id="sobre" aria-labelledby="about-title">
+        <div class="container about-grid">
+          <div class="about-heading" data-reveal>
+            <p class="eyebrow eyebrow-dark"><span class="eyebrow-rule" aria-hidden="true"></span> 03 / QUEM SOU</p>
+            <p class="about-monogram" aria-hidden="true">LG<span>—</span>03</p>
+            <h2 id="about-title">Curiosidade<br>que vira <em>prática.</em></h2>
+            <span class="about-caption">ESTUDANTE · CRIADOR · APRENDIZ</span>
+          </div>
+          <div class="about-copy" data-reveal>
+            <p class="about-lede">
+              Sou Luiz Guilherme, estudante do Ensino Médio e profissional de
+              tecnologia em formação.
+            </p>
+            <p>
+              Estudo programação, interfaces e ferramentas digitais, e aplico o que
+              descubro em projetos próprios. Gosto de entender o contexto antes de
+              escolher a tecnologia — e de melhorar o que construo a cada versão.
+            </p>
+            <div class="learning-path" aria-label="Meu processo de aprendizagem">
+              <div><span>01</span><strong>Aprender os fundamentos</strong><i></i></div>
+              <div><span>02</span><strong>Aplicar em projetos</strong><i></i></div>
+              <div><span>03</span><strong>Iterar e compartilhar</strong><i></i></div>
+            </div>
+            <p class="about-footnote">SEM ATALHOS. UMA IDEIA DE CADA VEZ.</p>
           </div>
         </div>
       </section>
 
       <section class="contact-section" id="contato" aria-labelledby="contact-title">
-        <div class="container contact-inner">
-          <p class="eyebrow">06 / CONTATO</p>
-          <h2 id="contact-title">Vamos conversar<span>?</span></h2>
-          <p>Se você tem uma ideia, um problema ou só quer conversar sobre tecnologia, pode falar comigo.</p>
-          <ul class="contact-links" aria-label="Canais de contato">
-            <li>
-              <a class="contact-link" href="https://wa.me/5585999492843" target="_blank" rel="noreferrer">
-                <span class="contact-label">WHATSAPP</span>
-                <span class="contact-value">+55 85 99949-2843 <span aria-hidden="true">↗</span></span>
-              </a>
-            </li>
-            <li>
-              <a class="contact-link" href="mailto:luizggdeamorim@gmail.com">
-                <span class="contact-label">E-MAIL</span>
-                <span class="contact-value">luizggdeamorim@gmail.com <span aria-hidden="true">↗</span></span>
-              </a>
-            </li>
-            <li>
-              <a class="contact-link" href="https://www.instagram.com/luiz_guilherm3_/" target="_blank" rel="noreferrer">
-                <span class="contact-label">INSTAGRAM</span>
-                <span class="contact-value">@luiz_guilherm3_ <span aria-hidden="true">↗</span></span>
-              </a>
-            </li>
-            <li>
-              <a class="contact-link" href="https://github.com/Lagz-dev" target="_blank" rel="noreferrer">
-                <span class="contact-label">GITHUB</span>
-                <span class="contact-value">Lagz-dev <span aria-hidden="true">↗</span></span>
-              </a>
-            </li>
-          </ul>
+        <div class="contact-grid container">
+          <div class="contact-copy" data-reveal>
+            <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> 04 / PRÓXIMA CONVERSA</p>
+            <h2 id="contact-title">Tem uma ideia?<br><em>Vamos conversar.</em></h2>
+            <p>Uma necessidade digital, uma dúvida ou uma ideia em construção — podemos começar por aqui.</p>
+          </div>
+          <div class="contact-actions" data-reveal>
+            <a class="contact-button" href="https://wa.me/5585999492843" target="_blank" rel="noopener noreferrer" data-magnetic>
+              Conversar no WhatsApp
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg>
+            </a>
+            <a class="contact-email" href="mailto:luizggdeamorim@gmail.com">luizggdeamorim@gmail.com</a>
+            <span class="contact-note"><i aria-hidden="true"></i> ABERTO A PROJETOS E NOVAS IDEIAS</span>
+          </div>
+          <span class="contact-sigil" aria-hidden="true">LG.</span>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
+      <div class="container footer-main">
         <a class="brand footer-brand" href="#inicio" aria-label="Luiz Guilherme — voltar ao início">
-          <span class="brand-mark" aria-hidden="true">L<span>.</span></span>
-          <span class="brand-name">luiz<span>guilherme</span></span>
+          <span class="brand-mark" aria-hidden="true">L<span>G</span><i>.</i></span>
+          <span class="brand-name">LUIZ GUILHERME</span>
         </a>
-        <p>Estudante. Projetos próprios. Aprendizado na prática.</p>
-        <ul class="footer-links" aria-label="Redes, contato e informações legais">
-          <li><a href="https://wa.me/5585999492843" target="_blank" rel="noreferrer">WhatsApp</a></li>
-          <li><a href="mailto:luizggdeamorim@gmail.com">E-mail</a></li>
-          <li><a href="https://www.instagram.com/luiz_guilherm3_/" target="_blank" rel="noreferrer">Instagram</a></li>
-          <li><a href="https://github.com/Lagz-dev" target="_blank" rel="noreferrer">GitHub</a></li>
-          <li><a href="politica-de-privacidade.html">Política de Privacidade</a></li>
-          <li><a href="termos-de-uso.html">Termos de Uso</a></li>
+        <p>Estudante. Projetos próprios.<br>Aprendizado na prática.</p>
+        <ul class="footer-links" aria-label="Redes e informações">
+          <li><a href="https://github.com/Lagz-dev" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.instagram.com/luiz_guilherm3_/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></li>
+          <li><a href="politica-de-privacidade.html">Privacidade</a></li>
+          <li><a href="termos-de-uso.html">Termos</a></li>
         </ul>
-        <a class="back-to-top" href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
-        <span class="footer-copy">© <span id="current-year">2026</span> Luiz Guilherme. Todos os direitos reservados.</span>
+      </div>
+      <div class="container footer-bottom">
+        <span>TEM QUE SER GOOD NO QUE FAZ</span>
+        <span>© <span id="current-year">2026</span> LUIZ GUILHERME</span>
+        <a href="#inicio">VOLTAR AO TOPO <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
+    <span class="cursor-orb" aria-hidden="true"></span>
   </body>
 </html>
