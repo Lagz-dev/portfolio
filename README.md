@@ -25,6 +25,11 @@ O código é versionado com Git e publicado pelo GitHub Pages a partir da branch
 │   ├── icons/
 │   │   └── mark.svg
 │   └── images/
+│       ├── album-01-praia.png
+│       ├── album-02-medalhas.png
+│       ├── album-03-passeio.png
+│       ├── album-04-programacao.png
+│       ├── album-05-instrumentos.png
 │       ├── noven-labs-capture.png
 │       └── profile-photo.png
 ├── css/
@@ -44,7 +49,7 @@ O código é versionado com Git e publicado pelo GitHub Pages a partir da branch
 
 ## Design e UI/UX
 
-A identidade combina grafite, cobre e marfim em seções de ritmos diferentes. Tipografia expressiva, composições gráficas próprias e microinterações dão contexto aos projetos. A apresentação do Noven Labs usa uma captura real do site; não são apresentados resultados simulados. A interface adapta a navegação a telas menores e mantém foco visível, conteúdo semântico e suporte a movimento reduzido.
+A identidade combina grafite, cobre e marfim em seções de ritmos diferentes. A comunicação em primeira pessoa apresenta minha rotina de estudante e desenvolvedor em formação, enquanto a seção de tecnologias distingue os fundamentos que já conheço dos assuntos que estou estudando na formação Full Stack. Rabiscos e comentários autorais em SVG acrescentam uma camada de giz sem depender de bibliotecas ou fontes externas; os traços aparecem com a rolagem e respeitam movimento reduzido. Tipografia expressiva, composições gráficas próprias e microinterações dão contexto aos projetos. A apresentação do Noven Labs usa uma captura real do site; não são apresentados resultados simulados. A interface adapta a navegação a telas menores e mantém foco visível e conteúdo semântico.
 
 ## Evolução
 

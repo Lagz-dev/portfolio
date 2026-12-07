@@ -252,3 +252,67 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
   revealTargets.forEach((target) => revealObserver.observe(target));
   document.documentElement.classList.add("motion-ready");
 }
+
+const memoryDeck = document.querySelector("[data-memory-deck]");
+
+if (memoryDeck instanceof HTMLButtonElement) {
+  const memoryStack = memoryDeck.querySelector(".memory-stack");
+  const memoryCards = Array.from(memoryDeck.querySelectorAll("[data-memory-card]"));
+  let isAnimating = false;
+  let photoNumber = 0;
+
+  function updateMemoryDeck() {
+    memoryCards.forEach((card, depth) => {
+      card.dataset.depth = String(depth);
+      card.setAttribute("aria-hidden", String(depth !== 0));
+    });
+
+    const currentCard = memoryCards[0];
+    if (currentCard) {
+      memoryDeck.setAttribute(
+        "aria-label",
+        `Foto ${photoNumber + 1} de ${memoryCards.length}: ${currentCard.dataset.description}. Ative para ver a próxima foto.`
+      );
+    }
+  }
+
+  function finishMemoryTurn(leavingCard) {
+    leavingCard.classList.add("is-recycling");
+    leavingCard.classList.remove("is-leaving");
+    const firstCard = memoryCards.shift();
+    if (firstCard) memoryCards.push(firstCard);
+    photoNumber = (photoNumber + 1) % memoryCards.length;
+    memoryStack.append(leavingCard);
+    updateMemoryDeck();
+    void leavingCard.offsetWidth;
+    leavingCard.classList.remove("is-recycling");
+    memoryDeck.classList.remove("is-animating");
+    isAnimating = false;
+  }
+
+  if (memoryStack && memoryCards.length > 1) {
+    updateMemoryDeck();
+
+    memoryDeck.addEventListener("click", () => {
+      if (isAnimating) return;
+
+      const leavingCard = memoryCards[0];
+      isAnimating = true;
+      memoryDeck.classList.add("is-animating");
+      leavingCard.classList.add("is-leaving");
+
+      if (reducedMotion.matches) {
+        finishMemoryTurn(leavingCard);
+        return;
+      }
+
+      const onTransitionEnd = (event) => {
+        if (event.target !== leavingCard || event.propertyName !== "transform") return;
+        leavingCard.removeEventListener("transitionend", onTransitionEnd);
+        finishMemoryTurn(leavingCard);
+      };
+
+      leavingCard.addEventListener("transitionend", onTransitionEnd);
+    });
+  }
+}
