@@ -10,32 +10,44 @@ O site conduz quem visita por essa história: quem sou, o que exploro, como poss
 
 ## Como foi desenvolvido
 
-O site é estático e usa HTML5, CSS3 e JavaScript nativo, sem framework ou dependências de runtime. A estrutura é publicada diretamente pelo GitHub Pages; a navegação, o progresso de leitura, os estados ativos e as interações são aprimorados no navegador.
+O site é estático e usa React com JavaScript, Vite e CSS tradicional. As páginas são pré-compiladas para arquivos estáticos e podem ser publicadas pelo GitHub Pages.
 
-As revelações durante a rolagem usam `IntersectionObserver`; a página combina uma entrada tipográfica sequencial, faixa editorial em movimento, cursor auxiliar, botões magnéticos e movimento sutil nos grafismos dos projetos. Esses efeitos dependem de ponteiro fino, não substituem o cursor do sistema e respeitam `prefers-reduced-motion`. O menu mobile e os detalhes dos serviços também funcionam por teclado, e o conteúdo permanece legível sem JavaScript.
+As revelações durante a rolagem usam `IntersectionObserver`; a página combina uma entrada tipográfica sequencial, faixa editorial em movimento, cursor auxiliar, botões magnéticos e movimento sutil nos grafismos dos projetos. Esses efeitos dependem de ponteiro fino, não substituem o cursor do sistema e respeitam `prefers-reduced-motion`. O menu mobile e os detalhes dos serviços também funcionam por teclado.
 
-O código é versionado com Git e publicado pelo GitHub Pages a partir da branch `main`, na pasta raiz do repositório.
+Para executar localmente, instale as dependências com `npm install` e inicie o Vite com `npm run dev`. Para gerar os arquivos de publicação, use `npm run build`; o resultado fica em `dist/`. `npm run preview` permite conferir localmente a versão compilada.
+
+O Vite usa a base `/portfolio/`, correspondente ao caminho do projeto no GitHub Pages. O workflow em `.github/workflows/deploy.yml` compila e publica `dist/` a cada envio para `main`; na configuração do repositório, selecione **Settings → Pages → Build and deployment → GitHub Actions**.
 
 ## Estrutura do projeto
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
 ├── .gitignore
-├── assets/
-│   ├── icons/
-│   │   └── mark.svg
-│   └── images/
-│       ├── album-01-praia.png
-│       ├── album-02-medalhas.png
-│       ├── album-03-passeio.png
-│       ├── album-04-programacao.png
-│       ├── album-05-instrumentos.png
-│       ├── noven-labs-capture.png
-│       └── profile-photo.png
+├── public/
+│   └── assets/
+│       ├── icons/
+│       │   └── mark.svg
+│       └── images/
+│           ├── album-01-praia.png
+│           ├── album-02-medalhas.png
+│           ├── album-03-passeio.png
+│           ├── album-04-programacao.png
+│           ├── album-05-instrumentos.png
+│           ├── noven-labs-capture.png
+│           └── profile-photo.png
 ├── css/
 │   └── styles.css
-├── js/
-│   └── main.js
+├── src/
+│   ├── App.jsx
+│   ├── main.jsx
+│   ├── pages.jsx
+│   └── useSiteInteractions.js
+├── package.json
+├── package-lock.json
+├── vite.config.js
 ├── index.html
 ├── politica-de-privacidade.html
 ├── termos-de-uso.html
