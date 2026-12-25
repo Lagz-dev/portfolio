@@ -20,31 +20,18 @@ function HeroSection() {
           {"\n          "}
           <h1 id={"hero-title"}>
             {"\n            "}
-            <span className={"hero-title-line"}>
-              <span>
-                {"E a\u00ed,"}
-                <br />
-                {" eu sou o "}
-                <br />
-                {"tal do "}
-              </span>
-            </span>
+            <span className={"hero-title-line"}>{"Oi, eu sou"}</span>
             {"\n            "}
-            <span className={"hero-title-line"}>
-              <em className={"name-hover"}>{" Luiz"}</em>
-            </span>
+            <em className={"name-hover"}>{"Luiz Guilherme."}</em>
             {"\n          "}
           </h1>
           {"\n          "}
           <p className={"hero-lede"}>
             {"\n            Me chamo "}
             <b className={"name-hover"}>{"Luiz Guilherme!"}</b>
-            {" Programador Front-End e futuro Dev. Full-Stack!\n            "}
+            {" Sou desenvolvedor front-end em forma\u00e7\u00e3o e estudante do ensino m\u00e9dio.\n            "}
             <br />
-            <br />
-            {" Eu posso resolver seus problemas e aprender com eles! "}
-            <br />
-            {"\n            (S\u00e3o dois coelho em uma cajadada s\u00f3!)\n          "}
+            {"Gosto de transformar ideias em interfaces claras, testar novas tecnologias e aprender resolvendo problemas.\n          "}
           </p>
           {"\n          "}
           <div className={"hero-actions"}>
