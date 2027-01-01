@@ -125,7 +125,7 @@ function HeroSection() {
       {"\n\n      "}
       <div className={"hero-bottom container"}>
         {"\n        "}
-        <span>{"PORTF\u00d3LIO PESSOAL / 2026"}</span>
+        <span>{"PORTF\u00d3LIO PESSOAL / 2027"}</span>
         {"\n        "}
         <a href={"#atuacao"}>
           {"DESCE A\u00cd, TEM MAIS "}
